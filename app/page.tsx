@@ -1,65 +1,80 @@
-import Image from "next/image";
-
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="page-container home-accent noise-bg">
+      <div className="grid-pattern" />
+
+      {/* Gradient orbs */}
+      <div
+        className="gradient-orb"
+        style={{
+          width: "500px",
+          height: "500px",
+          background: "radial-gradient(circle, #c8ff00 0%, transparent 70%)",
+          top: "10%",
+          right: "-10%",
+        }}
+      />
+      <div
+        className="gradient-orb"
+        style={{
+          width: "400px",
+          height: "400px",
+          background: "radial-gradient(circle, #00d4ff 0%, transparent 70%)",
+          bottom: "5%",
+          left: "-5%",
+          animationDelay: "3s",
+        }}
+      />
+
+      {/* Decorative circles */}
+      <div
+        className="page-deco-circle"
+        style={{ width: "300px", height: "300px", top: "15%", left: "10%" }}
+      />
+      <div
+        className="page-deco-circle"
+        style={{
+          width: "200px",
+          height: "200px",
+          bottom: "20%",
+          right: "15%",
+          animationDelay: "2s",
+        }}
+      />
+
+      {/* Decorative lines */}
+      <div
+        className="page-deco-line"
+        style={{ height: "120px", top: "10%", left: "25%" }}
+      />
+      <div
+        className="page-deco-line"
+        style={{ height: "80px", bottom: "15%", right: "30%" }}
+      />
+
+      {/* Decorative dots */}
+      <div className="page-deco-dot" style={{ top: "25%", right: "20%" }} />
+      <div
+        className="page-deco-dot"
+        style={{ bottom: "30%", left: "18%", animationDelay: "1.5s" }}
+      />
+
+      {/* Corner accents */}
+      <div className="corner-accent corner-accent--tl" />
+      <div className="corner-accent corner-accent--br" />
+
+      {/* Content */}
+      <h1 className="page-title">HOME</h1>
+      <p className="page-subtitle">Welcome to the experience</p>
+
+      {/* Page number */}
+      <div className="page-number">01 / 03</div>
+
+      {/* Scroll indicator */}
+      <div className="scroll-indicator">
+        <span>Explore</span>
+        <div className="scroll-line" />
+      </div>
     </div>
   );
 }
