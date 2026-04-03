@@ -1,0 +1,216 @@
+.section {
+  --codex-background: #f5efe6;
+  --codex-foreground: #111111;
+  --codex-surface: #fcf8f2;
+  --codex-surface-strong: #121212;
+  --codex-accent: #d45d3f;
+  --codex-accent-soft: #f0ab82;
+  --codex-transition-ink: #101114;
+  --codex-transition-accent: #d45d3f;
+  --codex-transition-accent-soft: #f7d3b8;
+  --codex-transition-wash: rgba(245, 239, 230, 0.9);
+  --codex-ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(circle at top, rgba(212, 93, 63, 0.16), transparent 32%),
+    radial-gradient(circle at 20% 20%, rgba(240, 171, 130, 0.22), transparent 24%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18)),
+    linear-gradient(90deg, rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 1px),
+    var(--codex-background);
+  background-size:
+    auto,
+    auto,
+    auto,
+    42px 42px,
+    42px 42px,
+    auto;
+  color: var(--codex-foreground);
+  isolation: isolate;
+  overflow-x: hidden;
+}
+
+.transitionOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 520ms var(--codex-ease-cinematic),
+    visibility 0ms linear 520ms;
+}
+
+.transitionOverlay[data-stage="leaving"],
+.transitionOverlay[data-stage="entering"] {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0ms;
+}
+
+.transitionOverlayWash {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.92), transparent 30%),
+    radial-gradient(circle at 20% 20%, rgba(240, 171, 130, 0.72), transparent 25%),
+    radial-gradient(circle at 80% 78%, rgba(212, 93, 63, 0.56), transparent 24%),
+    linear-gradient(135deg, rgba(15, 15, 17, 0.92), rgba(15, 15, 17, 0.88));
+  opacity: 0.96;
+  transform: scale(0.98);
+  transition:
+    transform 860ms var(--codex-ease-cinematic),
+    opacity 860ms var(--codex-ease-cinematic);
+}
+
+.transitionOverlay[data-stage="entering"] .transitionOverlayWash {
+  transform: scale(1.03);
+  opacity: 0.84;
+}
+
+.transitionOverlayMesh {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.88;
+  mix-blend-mode: screen;
+  transform: scale(1.02);
+  transition:
+    transform 900ms var(--codex-ease-cinematic),
+    opacity 900ms var(--codex-ease-cinematic);
+}
+
+.transitionOverlay[data-stage="entering"] .transitionOverlayMesh {
+  opacity: 0.72;
+  transform: scale(1.08) rotate(0.8deg);
+}
+
+.transitionOverlayMeshGlow circle {
+  fill: rgba(247, 211, 184, 0.18);
+}
+
+.transitionOverlayMeshLines path {
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 10;
+  opacity: 0.55;
+}
+
+.transitionOverlayCurtain {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 50svh;
+  overflow: hidden;
+  transition:
+    transform 840ms var(--codex-ease-cinematic),
+    opacity 840ms var(--codex-ease-cinematic);
+}
+
+.transitionOverlayCurtainTop {
+  top: -1px;
+  transform: translate3d(0, -108%, 0);
+}
+
+.transitionOverlayCurtainBottom {
+  bottom: -1px;
+  transform: translate3d(0, 108%, 0);
+}
+
+.transitionOverlay[data-stage="leaving"] .transitionOverlayCurtain,
+.transitionOverlay[data-stage="entering"] .transitionOverlayCurtain {
+  opacity: 1;
+}
+
+.transitionOverlay[data-stage="leaving"] .transitionOverlayCurtainTop,
+.transitionOverlay[data-stage="entering"] .transitionOverlayCurtainTop,
+.transitionOverlay[data-stage="leaving"] .transitionOverlayCurtainBottom,
+.transitionOverlay[data-stage="entering"] .transitionOverlayCurtainBottom {
+  transform: translate3d(0, 0, 0);
+}
+
+.transitionOverlay[data-stage="entering"] .transitionOverlayCurtainTop {
+  transform: translate3d(0, -110%, 0) rotate(-0.3deg);
+}
+
+.transitionOverlay[data-stage="entering"] .transitionOverlayCurtainBottom {
+  transform: translate3d(0, 110%, 0) rotate(0.3deg);
+}
+
+.transitionOverlayCurtainSvg {
+  width: 100%;
+  height: 100%;
+  transform: scaleY(1.08);
+}
+
+.transitionOverlayCurtainSvg path {
+  fill: var(--codex-transition-wash);
+}
+
+.transitionOverlayCurtainSvgBottom {
+  transform: rotate(180deg) scaleY(1.08);
+}
+
+.transitionOverlayCopy {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.5rem;
+  text-align: center;
+}
+
+.transitionOverlayEyebrow {
+  color: rgba(252, 248, 242, 0.82);
+  font-size: 0.67rem;
+  font-weight: 600;
+  letter-spacing: 0.56em;
+  text-shadow: 0 0.12rem 1rem rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  transition:
+    opacity 600ms var(--codex-ease-cinematic),
+    transform 600ms var(--codex-ease-cinematic);
+}
+
+.transitionOverlayTitle {
+  color: var(--codex-surface);
+  font-size: clamp(3.4rem, 13vw, 9rem);
+  font-weight: 600;
+  letter-spacing: clamp(0.2em, 0.7vw, 0.32em);
+  line-height: 0.88;
+  text-shadow:
+    0 0.06em 0 rgba(255, 255, 255, 0.12),
+    0 0.3rem 2.5rem rgba(0, 0, 0, 0.42);
+  text-transform: uppercase;
+  transform: translateY(8%);
+  transition:
+    transform 720ms var(--codex-ease-cinematic),
+    opacity 720ms var(--codex-ease-cinematic);
+}
+
+.transitionOverlay[data-stage="entering"] .transitionOverlayTitle {
+  transform: translateY(-4%);
+}
+
+.transitionOverlaySubline {
+  max-width: 18rem;
+  color: rgba(252, 248, 242, 0.68);
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  transition:
+    opacity 600ms var(--codex-ease-cinematic),
+    transform 600ms var(--codex-ease-cinematic);
+}
+
+.transitionOverlay[data-ready="false"] .transitionOverlayEyebrow,
+.transitionOverlay[data-ready="false"] .transitionOverlaySubline {
+  opacity: 0.72;
+}
